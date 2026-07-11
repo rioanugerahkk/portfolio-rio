@@ -1,83 +1,285 @@
-import { Briefcase, Calendar } from 'lucide-react';
+'use client';
+
+import FadeUp from './animations/FadeUp';
+
+import { Building2, ShieldCheck, Monitor, Bug, CalendarDays, MapPin, Briefcase, Code2, Users } from 'lucide-react';
 
 const experiences = [
   {
-    role: 'Front-End Web Developer Intern',
+    badge: 'INTERNSHIP',
+    title: 'Front-End Web Developer Intern',
     company: 'UPT TIK ITENAS',
-    period: 'Nov 2025 - Jan 2026',
-    description: 'Developing a responsive website interface using modern frontend technologies. Performing maintenance, optimizing performance, and collaborating on new feature development.',
-    rightIcon: (
-      <svg className="w-14 h-14 text-blue-500/80 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <rect x="2" y="3" width="20" height="14" rx="2" />
-        <line x1="8" y1="21" x2="16" y2="21" />
-        <line x1="12" y1="17" x2="12" y2="21" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6 8l3 3-3 3M14 10h4" />
-      </svg>
-    ),
+    period: 'Nov 2025 – Jan 2026',
+    location: 'Bandung, Indonesia',
+    icon: Building2,
+    sideIcon: Monitor,
+    description: ['Developing responsive website interfaces using modern frontend technologies.', 'Performing maintenance, optimizing performance, and collaborating on new feature development.'],
   },
   {
-    role: 'Web Developer & Quality Assurance Intern',
-    company: 'PT Sarana Pactindo',
-    period: 'Jan 2021 - Jun 2021',
-    description: 'Developing web applications. Performing functional, UI testing, and debugging. Maintaining applications using Git and Postman.',
-    rightIcon: (
-      <svg className="w-14 h-14 text-blue-500/80 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 7v5l3 3" />
-      </svg>
-    ),
+    badge: 'INTERNSHIP',
+    title: 'Web Developer & Quality Assurance Intern',
+    company: 'PT Sarana PastiAdo',
+    period: 'Jan 2021 – Jun 2021',
+    location: 'Bandung, Indonesia',
+    icon: ShieldCheck,
+    sideIcon: Bug,
+    description: ['Developing web applications, performing functional testing, UI testing, and debugging.', 'Maintaining applications using Git and Postman.'],
+  },
+];
+
+const statistics = [
+  {
+    icon: Briefcase,
+    value: '2',
+    title: 'INTERNSHIPS',
+    subtitle: 'Professional experiences',
+    color: 'from-blue-500 to-blue-600',
+    bg: 'bg-blue-50',
+    text: 'text-blue-600',
+  },
+  {
+    icon: CalendarDays,
+    value: '9+',
+    title: 'MONTHS',
+    subtitle: 'Hands-on experience',
+    color: 'from-green-500 to-green-600',
+    bg: 'bg-green-50',
+    text: 'text-green-600',
+  },
+  {
+    icon: Code2,
+    value: '100+',
+    title: 'FEATURES',
+    subtitle: 'Contributed & developed',
+    color: 'from-purple-500 to-purple-600',
+    bg: 'bg-purple-50',
+    text: 'text-purple-600',
+  },
+  {
+    icon: Users,
+    value: '2',
+    title: 'TEAMS',
+    subtitle: 'Collaborated with',
+    color: 'from-orange-500 to-orange-600',
+    bg: 'bg-orange-50',
+    text: 'text-orange-600',
   },
 ];
 
 export default function Experience() {
   return (
-    <section id="experience" className="w-full bg-[#fcfcfc] px-6 py-24 md:py-32 flex justify-center items-center overflow-hidden">
-      <div className="w-full max-w-4xl flex flex-col items-center justify-center mx-auto">
-        {/* HEADER SECTION */}
-        <div className="w-full flex flex-col items-center justify-center text-center max-w-3xl mb-24">
-          <p className="text-sm font-bold text-blue-600 uppercase tracking-[4px]">EXPERIENCE</p>
-          <h2 className="mt-4 text-4xl font-extrabold text-slate-950 md:text-5xl tracking-tight uppercase">Professional Journey</h2>
-          <p className="mt-5 text-base md:text-lg leading-relaxed text-slate-600 max-w-2xl font-medium">My impactful internship experiences in software engineering, web development, and quality assurance.</p>
+    <section id="experience" className="relative min-h-screen w-full overflow-hidden py-32 bg-white flex flex-col items-center justify-center">
+      {/* ================================================= */}
+      {/* Background */}
+      {/* ================================================= */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {/* Glow */}
+        <div className="absolute left-1/2 top-24 h-[850px] w-[850px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[170px]" />
+
+        {/* Grid */}
+        <div
+          className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage: `
+              linear-gradient(#2563eb 1px, transparent 1px),
+              linear-gradient(90deg,#2563eb 1px, transparent 1px)
+            `,
+            backgroundSize: '70px 70px',
+          }}
+        />
+
+        {/* Left dots */}
+        <div className="absolute left-20 top-52 hidden xl:grid grid-cols-4 gap-4">
+          {[...Array(16)].map((_, index) => (
+            <div key={index} className="h-2.5 w-2.5 rounded-full bg-blue-200" />
+          ))}
         </div>
 
-        {/* TIMELINE CONTAINER */}
-        <div className="relative w-full max-w-3xl pl-8 sm:pl-12">
-          {/* Garis Vertikal Timeline */}
-          <div className="absolute left-[23px] sm:left-[31px] top-4 bottom-4 w-[2px] bg-gradient-to-b from-blue-500 via-blue-200 to-transparent" />
+        {/* Right dots */}
+        <div className="absolute right-20 top-52 hidden xl:grid grid-cols-4 gap-4">
+          {[...Array(16)].map((_, index) => (
+            <div key={index} className="h-2.5 w-2.5 rounded-full bg-blue-200" />
+          ))}
+        </div>
 
-          {/* LIST CARD - REVISI: Menggunakan space-y-12 (48px) untuk memberikan gap besar sekitar 50px antar card */}
-          <div className="w-full flex flex-col gap-[60px]">
-            {experiences.map((exp, index) => (
-              <div key={index} className="relative w-full flex items-start">
-                {/* Indikator Lingkaran Timeline */}
-                <div className="absolute -left-[43px] sm:-left-[51px] top-4 z-10 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-[0_0_20px_5px_rgba(37,99,235,0.25)] transition-transform duration-300 hover:scale-110">
-                  <Briefcase size={18} className="sm:w-[20px] sm:h-[20px]" strokeWidth={2.2} />
-                </div>
+        {/* Decorative Circle */}
+        <div className="absolute -right-12 top-1/2 h-36 w-36 rounded-full bg-gradient-to-br from-blue-100 to-transparent blur-sm" />
+      </div>
 
-                {/* Balon Card Container */}
-                <div className="relative w-full rounded-[24px] border border-blue-100/60 bg-white p-6 md:p-8 shadow-[0_12px_30px_-8px_rgba(37,99,235,0.06)] flex items-center justify-between gap-6 transition-all duration-300 hover:shadow-[0_20px_35px_-5px_rgba(37,99,235,0.12)] hover:-translate-y-1">
-                  {/* Efek Sudut Balon Segitiga */}
-                  <div className="absolute top-7 -left-[7px] h-3.5 w-3.5 rotate-45 border-b border-l border-blue-100/60 bg-white" />
+      {/* ================================================= */}
+      {/* Content */}
+      {/* ================================================= */}
+      <div className="relative z-10 mx-auto max-w-5xl px-6 w-full flex flex-col items-center">
+        {/* Header */}
+        <FadeUp>
+          <div className="mx-auto max-w-4xl text-center flex flex-col items-center">
+            <p className="text-sm font-bold uppercase tracking-[6px] text-blue-600">EXPERIENCE</p>
 
-                  {/* Konten Kiri (Teks) */}
-                  <div className="flex-1 pl-5 md:pl-8">
-                    <h3 className="text-xl md:text-2xl font-bold text-slate-900 leading-tight">{exp.role}</h3>
+            <h2 className="mt-6 text-4xl md:text-6xl font-black leading-tight text-slate-900">
+              Professional <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-blue-400 bg-clip-text text-transparent">Journey</span>
+            </h2>
 
-                    <p className="mt-2 text-sm font-bold text-blue-600 tracking-wide">{exp.company}</p>
+            <div className="mx-auto mt-7 flex items-center justify-center gap-3">
+              <div className="h-1 w-16 rounded-full bg-blue-600" />
+              <div className="h-2.5 w-2.5 rounded-full bg-blue-500" />
+            </div>
 
-                    <div className="mt-2 flex items-center gap-2 text-sm font-medium text-slate-400">
-                      <Calendar size={14} />
-                      <span>{exp.period}</span>
+            <p className="mx-auto mt-8 max-w-3xl text-lg md:text-xl leading-relaxed text-slate-600">My impactful internship experiences in software engineering, web development, and quality assurance.</p>
+          </div>
+        </FadeUp>
+
+        {/* Timeline Container Centered */}
+        <div className="relative mt-24 w-full max-w-4xl">
+          {/* Vertical Timeline Axis Line */}
+          <div className="absolute left-[48px] top-0 hidden h-full w-px bg-gradient-to-b from-blue-200 via-slate-200 to-transparent md:block" />
+
+          <div className="space-y-12">
+            {experiences.map((item, index) => {
+              const TimelineIcon = item.icon;
+              const SideIcon = item.sideIcon;
+
+              return (
+                <FadeUp key={index} delay={index * 0.2}>
+                  <div className="relative flex flex-col md:flex-row items-start gap-6 md:gap-10">
+                    {/* Timeline Icon */}
+                    <div className="relative z-20 hidden md:block shrink-0">
+                      <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-blue-500 shadow-[0_15px_40px_rgba(37,99,235,.35)] text-white">
+                        <TimelineIcon size={42} />
+                      </div>
                     </div>
 
-                    <p className="mt-4 text-[15px] leading-7 text-slate-500">{exp.description}</p>
+                    {/* Card */}
+                    <div
+                      className="
+                        group
+                        relative
+                        flex-1
+                        overflow-hidden
+                        rounded-[34px]
+                        border
+                        border-slate-200
+                        bg-white
+                        px-16
+                        py-10
+                        md:p-10
+                        shadow-[0_20px_60px_rgba(30,64,175,.08)]
+                        transition-all
+                        duration-500
+                        hover:-translate-y-2
+                        hover:shadow-[0_30px_80px_rgba(37,99,235,.15)]
+                        w-full
+                      "
+                    >
+                      {/* Glow Overlay interaction */}
+                      <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-blue-500/10 blur-[100px] opacity-0 transition-all duration-500 group-hover:opacity-100" />
+
+                      {/* Top Floating Side Icon */}
+                      <div className="absolute right-6 top-6 md:right-10 md:top-10">
+                        <div className="flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-3xl border border-blue-100 bg-blue-50">
+                          <SideIcon size={32} className="text-blue-600" />
+                        </div>
+                      </div>
+
+                      {/* Badge Container (Diperbaiki agar sejajar aman dan tidak mepet) */}
+                      <div className="flex items-center justify-start">
+                        <span className="inline-flex ml-6 items-center justify-center rounded-full bg-blue-100 px-5 py-2 text-xs font-bold tracking-[2px] text-blue-600">{item.badge}</span>
+                      </div>
+
+                      {/* Title */}
+                      <h3 className="mt-6 pr-16 text-2xl md:text-[34px] font-black leading-tight text-slate-900 tracking-tight">{item.title}</h3>
+
+                      {/* Company */}
+                      <p className="mt-2 text-xl md:text-[24px] font-bold text-blue-600">{item.company}</p>
+
+                      {/* Info Metadata items */}
+                      <div className="mt-6 flex flex-wrap items-center gap-6 text-sm md:text-base text-slate-500 font-medium">
+                        <div className="flex items-center gap-2">
+                          <CalendarDays size={18} className="text-blue-600" />
+                          {item.period}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <MapPin size={18} className="text-blue-600" />
+                          {item.location}
+                        </div>
+                      </div>
+
+                      {/* Description Bullet Items */}
+                      <div className="mt-8 space-y-3">
+                        {item.description.map((text, i) => (
+                          <div key={i} className="flex items-start gap-2.5">
+                            <span className="h-2 w-2 rounded-full bg-blue-500 mt-2 shrink-0" />
+                            <p className="text-base md:text-lg leading-relaxed text-slate-600">{text}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                  {/* Konten Kanan (Ilustrasi SVG) */}
-                  <div className="shrink-0 p-3 bg-slate-50/70 rounded-2xl border border-slate-100/60">{exp.rightIcon}</div>
-                </div>
-              </div>
-            ))}
+                </FadeUp>
+              );
+            })}
           </div>
+        </div>
+        <br />
+        {/* ================================================= */}
+        {/* Statistics Bar Grid */}
+        {/* ================================================= */}
+        <div className="w-full max-w-4xl mt-24">
+          <FadeUp delay={0.4}>
+            <div className="overflow-hidden rounded-[36px] border border-slate-200 bg-white shadow-[0_20px_70px_rgba(37,99,235,.08)]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+                {statistics.map((item, index) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={index}
+                      className={`
+                        group
+                        flex
+                        items-center
+                        gap-6
+                        p-8
+                        md:p-10
+                        transition-all
+                        duration-300
+                        hover:bg-slate-50/80
+                        ${index !== statistics.length - 1 ? 'border-b sm:border-b-0 xl:border-r border-slate-200' : ''}
+                        ${index === 0 && 'sm:border-b xl:border-b-0'}
+                        ${index === 1 && 'sm:border-b xl:border-b-0'}
+                      `}
+                    >
+                      {/* Stat Icon Circle wrapper */}
+                      <div
+                        className={`
+                          ${item.bg}
+                          flex
+                          h-16
+                          w-16
+                          md:h-20
+                          md:w-20
+                          items-center
+                          justify-center
+                          rounded-full
+                          transition-all
+                          duration-300
+                          group-hover:scale-110
+                          shrink-0
+                        `}
+                      >
+                        <Icon size={32} className={item.text} />
+                      </div>
+
+                      {/* Info Text wrapper */}
+                      <div>
+                        <h3 className={`text-4xl md:text-5xl font-black ${item.text} leading-none`}>{item.value}</h3>
+                        <p className="mt-2 text-sm font-bold tracking-[2px] text-slate-900 uppercase">{item.title}</p>
+                        <p className="mt-1 text-xs md:text-sm text-slate-500 font-medium">{item.subtitle}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </FadeUp>
         </div>
       </div>
     </section>
