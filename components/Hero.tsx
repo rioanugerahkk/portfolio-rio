@@ -1,150 +1,251 @@
 'use client';
 
+import MagneticButton from './MagneticButton';
+import Spotlight from './Spotlight';
+
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Mail, MapPin } from 'lucide-react';
+
+import { ArrowRight, Download, Sparkles, Mouse, Mail } from 'lucide-react';
+
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+
+const stats = [
+  {
+    value: '20+',
+    title: 'Projects',
+    subtitle: 'Completed',
+  },
+  {
+    value: '10+',
+    title: 'Technologies',
+    subtitle: 'Mastered',
+  },
+  {
+    value: '100%',
+    title: 'Dedication',
+    subtitle: 'To Quality',
+  },
+];
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative overflow-hidden bg-white pt-44 pb-24 md:pt-52 md:pb-32 flex items-center justify-center min-h-screen">
-      {/* Ornamen Latar Belakang: Efek Pendaran Cahaya Biru Ultra Lembut di Tengah */}
-      <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] bg-gradient-to-tr from-blue-50/20 via-indigo-50/10 to-transparent rounded-full blur-[150px] opacity-70 pointer-events-none" />
+    <section id="home" className="relative isolate overflow-hidden bg-white pt-44 pb-28 min-h-screen flex items-center">
+      {/* Background */}
+      <Spotlight />
+      <div className="absolute inset-0 -z-20 pointer-events-none">
+        <div
+          className="
+            absolute
+            inset-0
+            bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)]
+            bg-[size:70px_70px]
+            opacity-40
+          "
+        />
 
-      <div className="max-w-7xl w-full mx-auto px-8 lg:px-12 relative z-10">
-        {/* Grid 12 kolom dengan gap lega untuk sirkulasi ruang premium */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 items-center">
-          {/* ================= SEKSI KIRI (KONTEN UTAMA) ================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="lg:col-span-7 flex flex-col justify-center items-center lg:items-start text-center lg:text-left"
-          >
-            {/* Status Badge Modern */}
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-50/80 border border-slate-200/60 mb-8 shadow-sm">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-600"></span>
-              </span>
-              <p className="text-xs md:text-sm font-bold text-slate-500 tracking-wider uppercase">Available for Internship & Full-Time</p>
-            </div>
+        <motion.div
+          animate={{
+            scale: [1, 1.15, 1],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+          }}
+          className="
+          interactive
+            absolute
+            -left-20
+            top-20
+            h-[420px]
+            w-[420px]
+            rounded-full
+            bg-blue-500/15
+            blur-[120px]
+          "
+        />
 
-            {/* Heading Jumbo Bold */}
-            <h1 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-black leading-[1.12] tracking-tight text-slate-950">
-              Hi, I'm <br />
-              <span className="bg-gradient-to-r from-slate-950 via-blue-600 to-blue-700 bg-clip-text text-transparent">Rio Anugerah</span>
-            </h1>
+        <motion.div
+          animate={{
+            scale: [1.1, 1, 1.1],
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+          }}
+          className="
+          interactive
+            absolute
+            right-0
+            bottom-0
+            h-[520px]
+            w-[520px]
+            rounded-full
+            bg-indigo-500/10
+            blur-[140px]
+          "
+        />
+      </div>
 
-            {/* Deskripsi dengan Jarak yang Nyaman */}
-            <p className="mt-8 text-lg md:text-xl leading-relaxed text-slate-500 max-w-2xl font-medium tracking-wide">
-              Informatics Student who loves building modern web applications, Artificial Intelligence solutions, and software products with clean architecture and outstanding user experience.
-            </p>
-
-            {/* Metadata Info Box - Diperbesar & Berjarak Longgar */}
-            <div className="flex flex-wrap justify-center lg:justify-start gap-x-12 gap-y-5 mt-12 border-y border-slate-100 py-6 w-full max-w-2xl text-lg font-bold text-slate-600">
-              <div className="flex items-center gap-3">
-                <MapPin size={22} className="text-blue-600" />
-                <span>Bandung, Indonesia</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Mail size={22} className="text-blue-600" />
-                <span>Open to Opportunities</span>
-              </div>
-            </div>
-
-            {/* Tombol Aksi Premium */}
-            <div className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-6 mt-12 w-full">
-              <a
-                href="#projects"
-                className="inline-flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 active:scale-95 transition-all duration-300 text-white font-extrabold px-10 py-5 rounded-2xl shadow-xl shadow-blue-600/10 text-lg group"
-              >
-                <span>View Projects</span>
-                <ArrowRight size={22} className="transition-transform duration-300 group-hover:translate-x-1.5" />
-              </a>
-
-              <a
-                href="/Rio_Anugerah_Kusbianto_CV.pdf"
-                target="_blank"
-                className="inline-flex items-center justify-center gap-3 border-2 border-slate-200 hover:border-blue-600 hover:text-blue-600 active:scale-95 transition-all duration-300 text-slate-700 font-extrabold px-10 py-5 rounded-2xl bg-white text-lg"
-              >
-                <Download size={22} />
-                <span>Download CV</span>
-              </a>
-            </div>
-
-            {/* Statistik Angka Minimalis */}
-            <div className="grid grid-cols-3 gap-8 md:gap-14 mt-16 max-w-xl w-full border-t border-slate-100 pt-10">
-              <div>
-                <h3 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">4+</h3>
-                <p className="mt-1.5 text-xs sm:text-sm font-bold leading-snug text-slate-400 uppercase tracking-wider">
-                  Featured <br /> Projects
-                </p>
-              </div>
-              <div>
-                <h3 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">10+</h3>
-                <p className="mt-1.5 text-xs sm:text-sm font-bold leading-snug text-slate-400 uppercase tracking-wider">Technologies</p>
-              </div>
-              <div>
-                <h3 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">2</h3>
-                <p className="mt-1.5 text-xs sm:text-sm font-bold leading-snug text-slate-400 uppercase tracking-wider">
-                  Internship <br /> Experiences
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* ================= SEKSI KANAN (FOTO DENGAN HOVER EFFECT) ================= */}
-          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.1, ease: 'easeOut' }} className="lg:col-span-5 flex justify-center items-center relative">
-            {/* Ornamen Titik-Titik Teknis Modern di belakang foto */}
-            <div className="hidden lg:grid absolute -bottom-6 -left-10 grid-cols-4 gap-3 z-0 opacity-40 pointer-events-none">
-              {[...Array(16)].map((_, index) => (
-                <div key={index} className="w-2 h-2 rounded-full bg-slate-300" />
-              ))}
-            </div>
-
-            {/* Aksen Utama: Soft Neon Blue Glow tepat di belakang foto agar menyala estetik */}
-            <div className="absolute w-[320px] sm:w-[380px] h-[320px] sm:h-[380px] rounded-full bg-blue-500/20 blur-[80px] opacity-80 pointer-events-none z-0" />
-
-            {/* Container Animasi Terapung Lembut + Efek Hover Interaktif */}
-            <motion.div
-              animate={{ y: [0, -12, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              whileHover={{ scale: 1.03, y: -5 }}
-              className="relative z-10 w-full flex flex-col items-center lg:items-start cursor-pointer group"
-            >
-              {/* Card Box Frame Minimalis Putih */}
-              <div className="relative w-[310px] sm:w-[370px] h-[390px] sm:h-[460px] overflow-hidden rounded-[40px] border border-slate-100 bg-white p-4 shadow-[0_32px_80px_rgba(15,23,42,0.04)] transition-all duration-500 group-hover:shadow-[0_40px_96px_rgba(59,130,246,0.12)] group-hover:border-blue-100">
-                {/* Dudukan Gambar Transparan */}
-                <div className="relative w-full h-full overflow-hidden rounded-[28px] bg-slate-50 flex items-end justify-center">
-                  <Image
-                    src="/images/profile/rio-profile.png" // Menggunakan file foto barumu yang sudah bersih & transparan
-                    alt="Rio Anugerah"
-                    fill
-                    sizes="(max-width:768px) 100vw, 370px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    priority
-                  />
-                </div>
-              </div>
-
-              {/* Tag Detail di Bawah Frame */}
-              <div className="mt-6 flex items-center justify-between px-3 w-full max-w-[370px]">
-                <div>
-                  <h3 className="font-black text-xl text-slate-950 tracking-tight transition-colors duration-300 group-hover:text-blue-600">Rio Anugerah</h3>
-                  <p className="text-sm font-bold text-slate-400 mt-0.5">Software Engineer</p>
-                </div>
-                <div className="px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 font-bold text-xs uppercase tracking-wide">Active</div>
+      {/* Main Container Rata Tengah Berdasarkan Max-W */}
+      <div className="relative z-10 mx-auto max-w-7xl w-full px-8 lg:px-12">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-16 lg:gap-20">
+          {/* ================= LEFT CONTENT ================= */}
+          <div className="w-full lg:max-w-2xl flex flex-col items-start text-centers z-10">
+            {/* Premium Badge */}
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="mb-6 inline-flex">
+              <div className="flex items-center gap-3 rounded-full border border-blue-100 bg-blue-50 px-5 py-2.5 shadow-sm">
+                <Sparkles size={16} className="text-blue-600" />
+                <span className="text-xs font-bold tracking-[0.15em] text-blue-700">AVAILABLE FOR INTERNSHIP</span>
               </div>
             </motion.div>
 
-            {/* Outline Lingkaran Minimalis di Sisi Kanan Atas */}
-            <div className="hidden xl:block absolute -top-10 -right-6 w-28 h-28 rounded-full border-2 border-dashed border-slate-200/70 z-0 pointer-events-none" />
-          </motion.div>
+            {/* Heading */}
+            <motion.h2 initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }} className="text-lg font-semibold text-slate-500">
+              I&apos;m
+            </motion.h2>
+
+            <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }} className="mt-1 text-5xl sm:text-6xl font-black leading-tight tracking-tight text-slate-900 xl:text-7xl">
+              Rio <br />
+              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">Anugerah</span>
+            </motion.h1>
+
+            <motion.h3 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="mt-6 text-2xl sm:text-3xl font-bold text-slate-800">
+              Full Stack Software Engineer
+            </motion.h3>
+
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.6 }} className="mt-5 text-base sm:text-lg leading-8 text-slate-600 max-w-xl">
+              Passionate about building modern web applications, intelligent systems, and scalable software solutions using Laravel, Spring Boot, React, Next.js, Machine Learning, and Computer Vision.
+            </motion.p>
+            <br />
+            {/* CTA Buttons */}
+            <motion.div initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.8 }} className="mt-10 flex flex-wrap gap-4">
+              <MagneticButton>
+                <Link
+                  href="#contact"
+                  className="group flex items-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-4 text-base font-semibold text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+                >
+                  Let&apos;s Talk
+                  <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </MagneticButton>
+              <MagneticButton>
+                <Link
+                  href="/Rio_Anugerah_Kusbianto_CV.pdf"
+                  target="_blank"
+                  className="group flex items-center gap-3 rounded-2xl border border-slate-300 bg-white px-8 py-4 text-base font-semibold text-slate-700 transition-all duration-300 hover:border-blue-600 hover:text-blue-600"
+                >
+                  Download CV
+                  <Download size={18} className="transition-transform duration-300 group-hover:translate-y-1" />
+                </Link>
+              </MagneticButton>
+            </motion.div>
+            <br />
+            {/* Social Icons */}
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1 }} className="mt-10 flex gap-4">
+              {[
+                { href: 'https://github.com/rioanugerahkk', icon: <FaGithub size={22} /> },
+                { href: 'https://linkedin.com', icon: <FaLinkedin size={22} /> },
+                { href: 'mailto:rio.anugerah86@gmail.com', icon: <Mail size={20} /> },
+              ].map((social, i) => (
+                <Link
+                  key={i}
+                  href={social.href}
+                  target={social.href.startsWith('mailto') ? undefined : '_blank'}
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-blue-600 hover:text-blue-600 text-slate-600"
+                >
+                  {social.icon}
+                </Link>
+              ))}
+            </motion.div>
+            <br />
+            {/* Statistics */}
+            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.2 }} className="mt-12 grid grid-cols-3 gap-6 sm:gap-10 border-t border-slate-100 pt-8 w-full">
+              {stats.map((item) => (
+                <div key={item.title}>
+                  <h3 className="text-3xl sm:text-4xl font-black text-slate-900">{item.value}</h3>
+                  <p className="mt-1 text-sm font-semibold text-slate-700">{item.title}</p>
+                  <p className="text-xs text-slate-400">{item.subtitle}</p>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* ================= RIGHT IMAGE CARD ================= */}
+          <div className="relative flex flex-1 justify-center lg:justify-end w-full">
+            {/* Background Glow */}
+            <motion.div
+              animate={{
+                scale: [1, 1.05, 1],
+                opacity: [0.5, 0.8, 0.5],
+              }}
+              transition={{
+                duration: 8,
+                repeat: Infinity,
+              }}
+              className="absolute top-12 h-[450px] w-[450px] rounded-full bg-gradient-to-r from-blue-500/20 via-indigo-500/20 to-cyan-500/20 blur-[100px]"
+            />
+
+            {/* Profile Frame */}
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.4 }} className="relative z-10 layout-image-wrapper">
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative overflow-hidden rounded-[38px] border border-white/80 bg-white/60 p-6 shadow-[0_30px_70px_rgba(37,99,235,0.12)] backdrop-blur-xl"
+              >
+                {/* Available Status */}
+                <div className="absolute right-6 top-6 flex items-center gap-2 rounded-full bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 z-20 shadow-sm border border-emerald-100">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  Available
+                </div>
+
+                {/* Wrapper Image */}
+                <div className="relative h-[420px] w-[320px] sm:h-[460px] sm:w-[360px] mx-auto">
+                  <Image src="/images/profile/rio-profile.png" alt="Rio Anugerah" fill priority className="object-contain drop-shadow-[0_20px_50px_rgba(37,99,235,0.25)]" />
+                </div>
+              </motion.div>
+
+              {/* Floating Badges dengan Koordinat yang Diperhalus */}
+              <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} className="absolute -left-10 top-20 rounded-2xl border border-slate-100 bg-white p-4 shadow-xl z-20">
+                <p className="text-2xl font-black text-blue-600">2+</p>
+                <p className="text-xs font-bold text-slate-700">Internship</p>
+                <p className="text-[10px] text-slate-400">Experience</p>
+              </motion.div>
+
+              <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} className="absolute -right-8 bottom-24 rounded-2xl border border-slate-100 bg-white p-4 shadow-xl z-20">
+                <p className="text-2xl font-black text-indigo-600">10+</p>
+                <p className="text-xs font-bold text-slate-700">Technologies</p>
+                <p className="text-[10px] text-slate-400">Laravel • React • Spring</p>
+              </motion.div>
+
+              <motion.div
+                animate={{ x: [0, 6, 0] }}
+                transition={{ duration: 5, repeat: Infinity }}
+                className="absolute left-6 -bottom-4 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-xl z-20"
+              >
+                🚀 20+ Projects Completed
+              </motion.div>
+
+              <motion.div
+                animate={{ x: [0, -6, 0] }}
+                transition={{ duration: 5, repeat: Infinity }}
+                className="absolute -right-4 top-40 rounded-full border border-blue-50 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-lg z-20"
+              >
+                ⭐ Quality Assurance
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
       </div>
 
-      {/* Pembatas Transisi Halus Ke Seksi Selanjutnya */}
-      <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-slate-50/50 to-transparent pointer-events-none" />
+      {/* Scroll Indicator */}
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.6 }} className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 pointer-events-none">
+        <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">Scroll Down</span>
+        <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity }} className="flex h-10 w-6 items-center justify-center rounded-full border border-slate-300">
+          <Mouse size={14} className="text-blue-600" />
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

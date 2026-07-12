@@ -50,7 +50,7 @@ export default function Contact() {
         {/* HEADER SECTION (ALL CENTERED) */}
         <div className="max-w-3xl w-full flex flex-col items-center justify-center text-center mb-16">
           <div className="px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold text-blue-600 uppercase tracking-[3px] mb-4">Get In Touch</div>
-          <h2 className="text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-slate-950 sm:leading-none">Let's Work Together</h2>
+          <h2 className="text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-slate-950 sm:leading-none">Let&apos;s build something together</h2>
           <p className="mt-5 text-base md:text-lg leading-relaxed text-slate-600 max-w-2xl font-medium">
             I am open to internship opportunities, full-time positions, freelance projects, and collaborations in software engineering, web development, artificial intelligence, and quality assurance.
           </p>
@@ -85,7 +85,7 @@ export default function Contact() {
             <div className="absolute -right-10 -top-10 w-32 h-32 bg-blue-600/20 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-150" />
             <MessageCircle size={36} className="text-blue-400 mb-4 animate-bounce" />
             <h4 className="text-lg font-bold tracking-tight">Available For Freelance</h4>
-            <p className="text-xs text-slate-400 mt-2 max-w-[200px] leading-relaxed">Let's build scalable apps and intelligent software solutions together.</p>
+            <p className="text-xs text-slate-400 mt-2 max-w-[200px] leading-relaxed">Let&apos;s build scalable apps and intelligent software solutions together.</p>
           </div>
 
           {/* CHANNELS GRID */}

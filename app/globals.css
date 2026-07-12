@@ -53,3 +53,17 @@ section {
   border-radius: 14px;
   font-weight: 600;
 }
+@media (min-width: 1024px) {
+  html,
+  body {
+    cursor: none;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    cursor: none;
+  }
+}

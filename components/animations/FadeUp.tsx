@@ -6,29 +6,32 @@ import { ReactNode } from 'react';
 interface FadeUpProps {
   children: ReactNode;
   delay?: number;
+  duration?: number;
+  distance?: number;
+  once?: boolean;
   className?: string;
 }
 
-export default function FadeUp({ children, delay = 0, className = '' }: FadeUpProps) {
+export default function FadeUp({ children, delay = 0, duration = 0.7, distance = 30, once = true, className = '' }: FadeUpProps) {
   return (
     <motion.div
       className={className}
       initial={{
         opacity: 0,
-        y: 50,
+        y: distance,
       }}
       whileInView={{
         opacity: 1,
         y: 0,
       }}
       viewport={{
-        once: true,
+        once,
         amount: 0.2,
       }}
       transition={{
-        duration: 0.8,
+        duration,
         delay,
-        ease: [0.25, 0.46, 0.45, 0.94],
+        ease: [0.22, 1, 0.36, 1],
       }}
     >
       {children}

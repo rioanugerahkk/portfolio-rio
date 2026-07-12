@@ -2,6 +2,7 @@
 
 import { User, GraduationCap, BookOpen, Star, MapPin, Briefcase, Code2, Brain, Eye, ShieldCheck, PencilRuler, CloudCog, Cpu, Database } from 'lucide-react';
 import FadeUp from './animations/FadeUp';
+import Image from 'next/image';
 
 const personalInfo = [
   { icon: User, label: 'FULL NAME', value: 'Rio Anugerah Kusbianto' },
@@ -181,7 +182,7 @@ export default function About() {
                   cursor-default
                 "
               >
-                <img src={stack.icon} alt={stack.name} className="w-[22px] h-[22px] object-contain shrink-0" />
+                <Image src={stack.icon} alt={stack.name} width={22} height={22} className="h-[22px] w-[22px] shrink-0 object-contain" unoptimized />
                 <span className="text-sm font-black text-[#334155] tracking-wide">{stack.name}</span>
               </div>
             ))}

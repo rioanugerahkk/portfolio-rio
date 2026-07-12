@@ -3,37 +3,9 @@
 import Image from 'next/image';
 import FadeUp from './animations/FadeUp';
 
-import { FolderCode, Globe, BrainCircuit, Wrench, Smartphone, ExternalLink, Code2, Rocket, Star, Users } from 'lucide-react';
+import { Globe, BrainCircuit, Smartphone, ExternalLink, Code2, Rocket, Star, Users } from 'lucide-react';
 
 import { FaGithub } from 'react-icons/fa';
-
-const filters = [
-  {
-    label: 'All Projects',
-    icon: FolderCode,
-    active: true,
-  },
-  {
-    label: 'Web Development',
-    icon: Globe,
-    active: false,
-  },
-  {
-    label: 'AI / Machine Learning',
-    icon: BrainCircuit,
-    active: false,
-  },
-  {
-    label: 'Tools & Utilities',
-    icon: Wrench,
-    active: false,
-  },
-  {
-    label: 'Mobile',
-    icon: Smartphone,
-    active: false,
-  },
-];
 
 const projects = [
   {
