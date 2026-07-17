@@ -13,7 +13,7 @@ export default function LoadingScreen({ children }: LoadingScreenProps) {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1800);
+    }, 500);
 
     return () => clearTimeout(timer);
   }, []);
@@ -40,7 +40,7 @@ export default function LoadingScreen({ children }: LoadingScreenProps) {
               opacity: 0,
             }}
             transition={{
-              duration: 0.7,
+              duration: 0.3,
             }}
           >
             {/* Background */}
@@ -55,7 +55,7 @@ export default function LoadingScreen({ children }: LoadingScreenProps) {
                   w-[400px]
                   rounded-full
                   bg-blue-500/10
-                  blur-[140px]
+                  blur-[90px]
                 "
               />
 
@@ -68,7 +68,7 @@ export default function LoadingScreen({ children }: LoadingScreenProps) {
                   w-[420px]
                   rounded-full
                   bg-indigo-500/10
-                  blur-[160px]
+                  blur-[100px]
                 "
               />
             </div>
@@ -93,7 +93,7 @@ export default function LoadingScreen({ children }: LoadingScreenProps) {
                   y: 0,
                 }}
                 transition={{
-                  duration: 0.7,
+                  duration: 0.3,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="flex justify-center"
@@ -183,7 +183,7 @@ export default function LoadingScreen({ children }: LoadingScreenProps) {
                 }}
                 transition={{
                   delay: 0.7,
-                  duration: 0.7,
+                  duration: 0.3,
                 }}
                 className="
                 mx-auto
@@ -271,7 +271,7 @@ export default function LoadingScreen({ children }: LoadingScreenProps) {
                       width: '100%',
                     }}
                     transition={{
-                      duration: 1.5,
+                      duration: 0.45,
                       ease: 'easeInOut',
                     }}
                   />
@@ -359,7 +359,7 @@ export default function LoadingScreen({ children }: LoadingScreenProps) {
               y: 0,
             }}
             transition={{
-              duration: 0.6,
+              duration: 0.35,
               ease: [0.22, 1, 0.36, 1],
             }}
           >

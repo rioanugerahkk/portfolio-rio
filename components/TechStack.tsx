@@ -1,239 +1,142 @@
 'use client';
 
-import { Code2, Database, BrainCircuit, Wrench, Terminal } from 'lucide-react';
-import { FaReact, FaLaravel, FaJava, FaPython, FaGitAlt, FaDocker } from 'react-icons/fa';
-import { SiNextdotjs, SiTypescript, SiJavascript, SiTailwindcss, SiSpringboot, SiMysql, SiPostgresql, SiMongodb, SiOpencv, SiTensorflow, SiPostman } from 'react-icons/si';
+import { useState, useMemo } from 'react';
+import { LazyMotion, domAnimation, m } from 'framer-motion';
+import { Sparkles, Cpu, Layers, Code2 } from 'lucide-react';
 
 import FadeUp from './animations/FadeUp';
-import Stagger from './animations/Stagger';
-import StaggerItem from './animations/StaggerItem';
+import { TECHNOLOGIES, CATEGORY_TABS, CATEGORIES, CategoryType, TechItem } from '@/data/technologies';
 
-interface Technology {
-  name: string;
-  icon: React.ElementType;
-}
+/* ===== TECH CARD ===== */
+function TechCard({ tech, index }: { tech: TechItem; index: number }) {
+  const Icon = tech.icon;
 
-interface Category {
-  title: string;
-  subtitle: string;
-  description: string;
-  icon: React.ElementType;
-  color: string;
-  technologies: Technology[];
-}
-
-const techCategories: Category[] = [
-  {
-    title: 'Frontend Development',
-    subtitle: 'Modern UI Development',
-    description: 'Building responsive, high-performance, and interactive user interfaces using modern frontend technologies.',
-    icon: Code2,
-    color: 'from-blue-500 to-cyan-500',
-    technologies: [
-      { name: 'React', icon: FaReact },
-      { name: 'Next.js', icon: SiNextdotjs },
-      { name: 'TypeScript', icon: SiTypescript },
-      { name: 'JavaScript', icon: SiJavascript },
-      { name: 'Tailwind CSS', icon: SiTailwindcss },
-    ],
-  },
-  {
-    title: 'Backend & Databases',
-    subtitle: 'Server Side Engineering',
-    description: 'Developing robust enterprise backend architectures, RESTful APIs, and optimizing relational/NoSQL databases.',
-    icon: Database,
-    color: 'from-emerald-500 to-green-500',
-    technologies: [
-      { name: 'Laravel', icon: FaLaravel },
-      { name: 'Spring Boot', icon: SiSpringboot },
-      { name: 'Java', icon: FaJava },
-      { name: 'MySQL', icon: SiMysql },
-      { name: 'PostgreSQL', icon: SiPostgresql },
-      { name: 'MongoDB', icon: SiMongodb },
-    ],
-  },
-  {
-    title: 'Artificial Intelligence',
-    subtitle: 'Machine Learning & CV',
-    description: 'Engineering intelligent solutions, data models, and Computer Vision workflows for smart applications.',
-    icon: BrainCircuit,
-    color: 'from-violet-500 to-fuchsia-500',
-    technologies: [
-      { name: 'Python', icon: FaPython },
-      { name: 'OpenCV', icon: SiOpencv },
-      { name: 'TensorFlow', icon: SiTensorflow },
-    ],
-  },
-  {
-    title: 'Tools & Workflow',
-    subtitle: 'Productivity Ecosystem',
-    description: 'Daily tools, code editors, and environment managers used to write, test, and streamline the development lifecycle.',
-    icon: Wrench,
-    color: 'from-orange-500 to-red-500',
-    technologies: [
-      { name: 'VS Code', icon: Terminal }, // AMAN: Menggunakan ikon 'Terminal' dari lucide-react
-      { name: 'Git & GitHub', icon: FaGitAlt },
-      { name: 'Postman', icon: SiPostman },
-      { name: 'Docker', icon: FaDocker },
-    ],
-  },
-];
-
-const statistics = [
-  {
-    value: '15+',
-    label: 'Technologies',
-  },
-  {
-    value: '4',
-    label: 'Categories',
-  },
-  {
-    value: '100%',
-    label: 'Continuous Learning',
-  },
-];
-
-export default function TechStack() {
   return (
-    <section id="tech" className="relative overflow-hidden bg-white py-32 w-full flex flex-col items-center justify-center">
-      {/* Background */}
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:60px_60px] opacity-40" />
-        <div className="absolute left-0 top-24 h-[320px] w-[320px] rounded-full bg-blue-500/10 blur-[120px]" />
-        <div className="absolute right-0 bottom-0 h-[360px] w-[360px] rounded-full bg-indigo-500/10 blur-[140px]" />
+    <m.article
+      layout
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2, delay: index * 0.03 }}
+      whileHover={{ y: -5 }}
+      className={`group relative overflow-hidden rounded-2xl border bg-white/90 p-5 shadow-xs transition-all duration-300 hover:shadow-lg ${
+        tech.core ? 'border-blue-200/90 bg-gradient-to-br from-white via-blue-50/20 to-white' : 'border-slate-200/80 hover:border-slate-300'
+      }`}
+    >
+      <div className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: tech.color }} />
+
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 p-2.5 text-slate-800 transition-colors duration-300 group-hover:bg-slate-900 group-hover:text-white">
+            <Icon size={24} style={{ color: tech.color }} />
+          </div>
+
+          <div className="flex flex-col text-left">
+            <h3 className="text-base font-bold tracking-tight text-slate-900 truncate">{tech.name}</h3>
+            <span className="text-xs font-medium text-slate-500 truncate">{tech.description}</span>
+          </div>
+        </div>
+
+        {tech.core && (
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-bold text-blue-700">
+            <Sparkles size={10} />
+            Core
+          </span>
+        )}
       </div>
 
-      <div className="mx-auto max-w-7xl px-8 w-full flex flex-col items-center justify-center">
-        {/* ================= Header ================= */}
-        <FadeUp className="w-full flex flex-col items-center justify-center text-center">
-          <div className="mx-auto max-w-4xl flex flex-col items-center justify-center text-center">
-            <div className="inline-flex items-center justify-center gap-3 rounded-full border border-blue-100 bg-blue-50 px-6 py-3 mx-auto">
-              <Code2 size={18} className="text-blue-600" />
-              <span className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Tech Stack</span>
-            </div>
-
-            <h2 className="mt-8 text-5xl font-black tracking-tight text-slate-900 lg:text-6xl text-center">
-              Technologies & <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">Development Tools</span>
-            </h2>
-
-            <p className="mx-auto mt-8 max-w-3xl text-lg leading-9 text-slate-600 text-center">
-              My development ecosystem consists of modern programming languages, frameworks, databases, artificial intelligence technologies, and professional tools that enable me to build scalable, efficient, and high-quality software
-              solutions.
-            </p>
-          </div>
-        </FadeUp>
-
-        {/* ================= Statistics (FIXED CENTER) ================= */}
-        <FadeUp delay={0.15} className="w-full flex justify-center">
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 w-full max-w-5xl mx-auto justify-center items-center">
-            {statistics.map((item) => (
-              <div key={item.label} className="rounded-[30px] border border-slate-200 bg-white p-8 text-center shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl flex flex-col items-center justify-center">
-                <h3 className="text-5xl font-black text-slate-900">{item.value}</h3>
-                <p className="mt-3 text-base font-semibold text-slate-600">{item.label}</p>
-              </div>
-            ))}
-          </div>
-        </FadeUp>
-        <br />
-        {/* ================= Categories ================= */}
-        <Stagger className="mt-24 grid gap-10 lg:grid-cols-2 w-full justify-center items-stretch">
-          {techCategories.map((category) => {
-            const CategoryIcon = category.icon;
-
-            return (
-              <StaggerItem key={category.title} className="flex">
-                <div className="group relative overflow-hidden rounded-[34px] border border-slate-200 bg-white p-9 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-blue-200 hover:shadow-2xl flex flex-col items-center justify-between text-center w-full">
-                  {/* Gradient Background */}
-                  <div className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 transition-opacity duration-500 group-hover:opacity-[0.04] pointer-events-none`} />
-
-                  {/* Top Header */}
-                  <div className="relative flex flex-col items-center justify-center text-center w-full">
-                    <div className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${category.color} text-white shadow-lg transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110 mx-auto`}>
-                      <CategoryIcon size={30} />
-                    </div>
-
-                    <h3 className="mt-6 text-3xl font-black text-slate-900">{category.title}</h3>
-                    <p className="mt-2 text-base font-semibold text-blue-600">{category.subtitle}</p>
-
-                    <div className="mt-4 inline-block rounded-full bg-slate-100 px-4 py-1.5 text-sm font-semibold text-slate-600 mx-auto">{category.technologies.length} Tech</div>
-                  </div>
-
-                  {/* Description */}
-                  <p className="relative mt-6 text-[17px] leading-8 text-slate-600 text-center max-w-md mx-auto">{category.description}</p>
-
-                  {/* Divider */}
-                  <div className="my-8 h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-
-                  {/* Technologies */}
-                  <div className="relative flex flex-wrap items-center justify-center gap-4 w-full mx-auto">
-                    {category.technologies.map((tech) => {
-                      const TechIcon = tech.icon;
-
-                      return (
-                        <div
-                          key={tech.name}
-                          className="group/tech flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-lg"
-                        >
-                          <TechIcon size={20} className="text-blue-600 transition-transform duration-300 group-hover/tech:rotate-12 group-hover/tech:scale-110" />
-                          <span className="text-sm font-semibold text-slate-700">{tech.name}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Bottom Coverage */}
-                  <div className="relative mt-10 flex flex-col items-center justify-center text-center gap-4 w-full mx-auto">
-                    <div>
-                      <p className="text-sm font-medium text-slate-500">Technology Coverage</p>
-                      <h4 className="mt-1 text-lg font-bold text-slate-900">Modern Development Stack</h4>
-                    </div>
-
-                    <div className={`inline-block rounded-full bg-gradient-to-r ${category.color} px-6 py-2.5 text-sm font-bold text-white shadow-lg mx-auto`}>{category.technologies.length} Skills</div>
-                  </div>
-                </div>
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
-        <br />
-        {/* ================= Bottom CTA ================= */}
-        <FadeUp delay={0.2} className="w-full">
-          <div className="relative mt-24 overflow-hidden rounded-[36px] border border-slate-200 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-10 py-16 shadow-2xl w-full flex flex-col items-center justify-center text-center">
-            {/* Background Glow */}
-            <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/20 blur-[120px] pointer-events-none" />
-            <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-indigo-500/20 blur-[120px] pointer-events-none" />
-
-            <div className="relative flex flex-col items-center justify-center text-center gap-10 w-full">
-              {/* Content Center */}
-              <div className="flex flex-col items-center justify-center text-center max-w-2xl mx-auto">
-                <span className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold tracking-[0.15em] uppercase text-blue-300 mx-auto">Always Learning</span>
-
-                <h3 className="mt-6 text-4xl font-black leading-tight text-white text-center">
-                  Continuously Exploring <br /> New Technologies
-                </h3>
-
-                <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300 text-center">
-                  Technology evolves rapidly, and I enjoy continuously learning modern frameworks, development practices, cloud technologies, artificial intelligence, and software engineering principles to build better digital products.
-                </p>
-              </div>
-
-              {/* Statistics Center */}
-              <div className="flex flex-wrap items-center justify-center gap-6 w-full mx-auto">
-                <div className="rounded-3xl bg-white/10 px-10 py-6 text-center backdrop-blur-xl min-w-[160px] flex flex-col items-center justify-center">
-                  <h4 className="text-4xl font-black text-white">15+</h4>
-                  <p className="mt-2 text-sm font-semibold text-slate-300">Technologies</p>
-                </div>
-
-                <div className="rounded-3xl bg-white/10 px-10 py-6 text-center backdrop-blur-xl min-w-[160px] flex flex-col items-center justify-center">
-                  <h4 className="text-4xl font-black text-white">4</h4>
-                  <p className="mt-2 text-sm font-semibold text-slate-300">Main Areas</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </FadeUp>
+      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-slate-400">
+        <span>Experience</span>
+        <span className="text-slate-600">{tech.experience}</span>
       </div>
-    </section>
+    </m.article>
+  );
+}
+
+/* ===== MAIN COMPONENT ===== */
+export default function TechStack() {
+  const [activeTab, setActiveTab] = useState<CategoryType>(CATEGORIES.ALL);
+
+  const filteredTech = useMemo(() => {
+    if (activeTab === CATEGORIES.ALL) return TECHNOLOGIES;
+    return TECHNOLOGIES.filter((t) => t.category === activeTab);
+  }, [activeTab]);
+
+  const stats = useMemo(() => {
+    return {
+      total: TECHNOLOGIES.length,
+      core: TECHNOLOGIES.filter((t) => t.core).length,
+      categories: CATEGORY_TABS.length - 1,
+    };
+  }, []);
+
+  return (
+    <LazyMotion features={domAnimation}>
+      <section id="tech-stack" className="scroll-mt-28 relative w-full overflow-hidden bg-slate-50/50 py-24 sm:py-32 flex flex-col items-center justify-center" aria-label="Technology Stack Section">
+        <div className="w-full max-w-7xl px-6 lg:px-8 flex flex-col items-center">
+          {/* ================= HEADER ================= */}
+          <header className="w-full flex flex-col items-center text-center">
+            <FadeUp className="w-full flex flex-col items-center text-center">
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-blue-700 shadow-2xs">
+                <Cpu size={14} className="text-blue-600 animate-pulse" />
+                <span>Tech Ecosystem</span>
+                <span className="ml-1 rounded-full bg-blue-600 px-2 py-0.2 text-[10px] text-white">{stats.total}+</span>
+              </div>
+
+              <h2 className="mt-6 max-w-3xl text-center text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl leading-tight">
+                Powering Solutions With <span className="text-blue-600">Modern Tech</span>
+              </h2>
+
+              <p className="mt-4 max-w-2xl text-center text-base sm:text-lg leading-relaxed text-slate-600">Ekosistem teknologi modern yang saya gunakan untuk membangun produk digital berkinerja tinggi.</p>
+
+              {/* Stat Badges */}
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-600">
+                <div className="flex items-center gap-1.5 rounded-xl bg-white border border-slate-200/80 px-3.5 py-2 shadow-2xs">
+                  <Layers size={15} className="text-blue-600" />
+                  <span>{stats.total} Total Tech</span>
+                </div>
+                <div className="flex items-center gap-1.5 rounded-xl bg-white border border-slate-200/80 px-3.5 py-2 shadow-2xs">
+                  <Sparkles size={15} className="text-amber-500" />
+                  <span>{stats.core} Core Skills</span>
+                </div>
+                <div className="flex items-center gap-1.5 rounded-xl bg-white border border-slate-200/80 px-3.5 py-2 shadow-2xs">
+                  <Code2 size={15} className="text-emerald-600" />
+                  <span>{stats.categories} Categories</span>
+                </div>
+              </div>
+            </FadeUp>
+          </header>
+
+          {/* ================= FILTER TABS ================= */}
+          <FadeUp delay={0.1} className="mt-12 w-full flex justify-center">
+            <nav aria-label="Tech Categories" className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 rounded-2xl border border-slate-200/90 bg-white p-2 shadow-sm">
+              {CATEGORY_TABS.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id as CategoryType)}
+                    className={`relative rounded-xl px-5 py-3 text-sm font-bold transition-all duration-300 active:scale-95 ${isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'}`}
+                  >
+                    {isActive && (
+                      <m.div layoutId="activeCategoryGlow" className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 shadow-md shadow-blue-500/25" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </FadeUp>
+
+          {/* ================= GRID CARD (GAP DIPERBESAR MENJADI MT-16 SM:MT-24) ================= */}
+          <div className="mt-16 sm:mt-24 w-full min-h-[350px]">
+            <m.div layout className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredTech.map((tech, index) => (
+                <TechCard key={tech.id} tech={tech} index={index} />
+              ))}
+            </m.div>
+          </div>
+        </div>
+      </section>
+    </LazyMotion>
   );
 }

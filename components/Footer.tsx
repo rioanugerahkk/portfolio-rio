@@ -2,11 +2,58 @@
 
 import Link from 'next/link';
 
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+import { ArrowUp, Heart, Mail } from 'lucide-react';
+
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 import FadeUp from './animations/FadeUp';
-import MagneticButton from './MagneticButton';
+
+const quickLinks = [
+  {
+    title: 'Home',
+    href: '#home',
+  },
+  {
+    title: 'About',
+    href: '#about',
+  },
+  {
+    title: 'Tech Stack',
+    href: '#tech-stack',
+  },
+  {
+    title: 'Experience',
+    href: '#experience',
+  },
+  {
+    title: 'Projects',
+    href: '#projects',
+  },
+  {
+    title: 'Contact',
+    href: '#contact',
+  },
+];
+
+const socialLinks = [
+  {
+    title: 'GitHub',
+    href: 'https://github.com/rioanugerahkk',
+    icon: FaGithub,
+  },
+  {
+    title: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/rio-anugerah-kusbianto-639b03291/',
+    icon: FaLinkedin,
+  },
+  {
+    title: 'Email',
+    href: 'mailto:rio.anugerah86@gmail.com',
+    icon: Mail,
+  },
+];
 
 export default function Footer() {
   return (
@@ -16,331 +63,322 @@ export default function Footer() {
         overflow-hidden
         border-t
         border-slate-200
-        bg-white
-        pt-28
-        pb-32
-        w-full
-        flex
-        justify-center
+        bg-slate-950
+        text-white
       "
     >
-      <div
-        className="
-          mx-auto
-          max-w-7xl
-          px-6
-          lg:px-8
-          w-full
-          flex
-          flex-col
-          items-center
-          justify-center
-        "
-      >
-        {/* Kontainer luar penjamin posisi tengah murni */}
-        <div className="w-full flex justify-center text-center">
-          <FadeUp>
-            <div className="text-center flex flex-col items-center justify-center">
-              <span
+      {/* ================= Background ================= */}
+
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="
+            absolute
+            left-1/2
+            top-0
+            h-[500px]
+            w-[500px]
+            -translate-x-1/2
+            rounded-full
+            bg-blue-600/10
+            blur-[140px]
+          "
+        />
+
+        <div
+          className="
+            absolute
+            right-0
+            bottom-0
+            h-[400px]
+            w-[400px]
+            rounded-full
+            bg-indigo-500/10
+            blur-[120px]
+          "
+        />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+        <FadeUp>
+          <div
+            className="
+              grid
+              gap-14
+              py-20
+              lg:grid-cols-[1.4fr_1fr_1fr]
+            "
+          >
+            {/* ================= BRAND ================= */}
+
+            <div>
+              <motion.div
+                whileHover={{
+                  scale: 1.03,
+                }}
                 className="
                   inline-flex
-                  rounded-full
-                  border
-                  border-blue-200
-                  bg-blue-50
-                  px-5
-                  py-2
-                  text-sm
-                  font-semibold
-                  uppercase
-                  tracking-[0.3em]
-                  text-blue-600
+                  h-16
+                  w-16
+                  items-center
+                  justify-center
+                  rounded-2xl
+                  bg-gradient-to-br
+                  from-blue-600
+                  via-indigo-600
+                  to-cyan-500
+                  text-2xl
+                  font-black
+                  shadow-xl
                 "
               >
-                Available for Collaboration
-              </span>
+                RA
+              </motion.div>
 
               <h2
                 className="
-                  mt-8
-                  text-5xl
+                  mt-6
+                  text-3xl
                   font-black
-                  leading-tight
-                  text-slate-900
-                  md:text-6xl
-                  text-center
+                  tracking-tight
                 "
               >
-                Let&apos;s Build
-                <span
-                  className="
-                    block
-                    bg-gradient-to-r
-                    from-blue-600
-                    via-cyan-500
-                    to-indigo-500
-                    bg-clip-text
-                    text-transparent
-                  "
-                >
-                  Something Great
-                </span>
+                Rio Anugerah
               </h2>
 
               <p
                 className="
-                  mx-auto
-                  mt-8
-                  max-w-3xl
-                  text-lg
-                  leading-9
-                  text-slate-600
-                  text-center
+                  mt-4
+                  max-w-md
+                  leading-8
+                  text-slate-400
                 "
               >
-                I&apos;m always open to discussing new opportunities, exciting projects, or collaborations that create meaningful digital experiences.
+                Full Stack Software Engineer passionate about building scalable web applications, modern user interfaces, and intelligent software solutions using Laravel, Spring Boot, React, Next.js, Machine Learning, and Quality
+                Assurance.
               </p>
             </div>
-          </FadeUp>
-        </div>
+            {/* ================= QUICK LINKS ================= */}
 
-        {/* ================= CTA ================= */}
+            <div>
+              <h3
+                className="
+                  text-lg
+                  font-bold
+                  text-white
+                "
+              >
+                Quick Links
+              </h3>
 
-        <div className="w-full flex justify-center">
-          <FadeUp delay={0.2}>
-            <div
-              className="
-                mt-16
-                flex
-                justify-center
-              "
-            >
-              <MagneticButton>
+              <div className="mt-6 flex flex-col gap-4">
+                {quickLinks.map((item) => (
+                  <Link
+                    key={item.title}
+                    href={item.href}
+                    className="
+                      group
+                      inline-flex
+                      items-center
+                      gap-3
+                      text-slate-400
+                      transition-all
+                      duration-300
+                      hover:text-blue-400
+                    "
+                  >
+                    <span
+                      className="
+                        h-1.5
+                        w-1.5
+                        rounded-full
+                        bg-slate-600
+                        transition-all
+                        duration-300
+                        group-hover:bg-blue-500
+                      "
+                    />
+
+                    <span
+                      className="
+                        transition-transform
+                        duration-300
+                        group-hover:translate-x-1
+                      "
+                    >
+                      {item.title}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+            {/* ================= CONNECT ================= */}
+
+            <div>
+              <h3
+                className="
+                  text-lg
+                  font-bold
+                  text-white
+                "
+              >
+                Connect With Me
+              </h3>
+
+              <p
+                className="
+                  mt-4
+                  leading-7
+                  text-slate-400
+                "
+              >
+                Feel free to connect through my professional networks or send me an email.
+              </p>
+
+              {/* Social */}
+
+              <div className="mt-8 flex gap-4">
+                {socialLinks.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <motion.div
+                      key={item.title}
+                      whileHover={{
+                        y: -5,
+                        scale: 1.05,
+                      }}
+                      whileTap={{
+                        scale: 0.95,
+                      }}
+                    >
+                      <Link
+                        href={item.href}
+                        target={item.href.startsWith('mailto') ? undefined : '_blank'}
+                        aria-label={item.title}
+                        className="
+                          flex
+                          h-14
+                          w-14
+                          items-center
+                          justify-center
+                          rounded-2xl
+                          border
+                          border-slate-700
+                          bg-slate-900
+                          text-slate-300
+                          transition-all
+                          duration-300
+                          hover:border-blue-500
+                          hover:bg-blue-600
+                          hover:text-white
+                        "
+                      >
+                        <Icon size={22} />
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Back To Top */}
+
+              <motion.div
+                whileHover={{
+                  y: -3,
+                }}
+                className="mt-10"
+              >
                 <Link
-                  href="#contact"
+                  href="#home"
                   className="
+                    group
                     inline-flex
                     items-center
                     gap-3
-                    rounded-full
-                    bg-slate-900
-                    px-8
+                    rounded-2xl
+                    bg-gradient-to-r
+                    from-blue-600
+                    to-indigo-600
+                    px-6
                     py-4
-                    text-lg
                     font-semibold
                     text-white
+                    shadow-lg
                     transition-all
                     duration-300
-                    hover:bg-blue-600
+                    hover:shadow-blue-500/30
                   "
                 >
-                  Let&apos;s Talk
-                  <ArrowUpRight size={20} />
+                  Back To Top
+                  <ArrowUp
+                    size={18}
+                    className="
+                      transition-transform
+                      duration-300
+                      group-hover:-translate-y-1
+                    "
+                  />
                 </Link>
-              </MagneticButton>
-            </div>
-          </FadeUp>
-        </div>
-
-        {/* ================= Divider ================= */}
-
-        <div className="w-full flex justify-center">
-          <FadeUp delay={0.3}>
-            <div
-              className="
-                mx-auto
-                mt-20
-                h-px
-                w-full
-                max-w-5xl
-                bg-gradient-to-r
-                from-transparent
-                via-slate-300
-                to-transparent
-              "
-            />
-          </FadeUp>
-        </div>
-        <br />
-        {/* ================= Social Links ================= */}
-
-        <div className="w-full flex justify-center">
-          <FadeUp delay={0.4}>
-            <div
-              className="
-                mt-16
-                flex
-                items-center
-                justify-center
-                gap-5
-              "
-            >
-              <Link
-                href="https://github.com/rioanugerahkk"
-                target="_blank"
-                className="
-                  group
-                  flex
-                  h-16
-                  w-16
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  border
-                  border-slate-200
-                  bg-white
-                  shadow-sm
-                  transition-all
-                  duration-300
-                  hover:-translate-y-2
-                  hover:border-blue-300
-                  hover:bg-blue-50
-                  hover:shadow-xl
-                "
-              >
-                <FaGithub
-                  size={28}
-                  className="
-                    text-slate-700
-                    transition-colors
-                    duration-300
-                    group-hover:text-blue-600
-                  "
-                />
-              </Link>
-
-              <Link
-                href="https://www.linkedin.com/in/rio-anugerah-kusbianto-639b03291/"
-                target="_blank"
-                className="
-                  group
-                  flex
-                  h-16
-                  w-16
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  border
-                  border-slate-200
-                  bg-white
-                  shadow-sm
-                  transition-all
-                  duration-300
-                  hover:-translate-y-2
-                  hover:border-blue-300
-                  hover:bg-blue-50
-                  hover:shadow-xl
-                "
-              >
-                <FaLinkedin
-                  size={28}
-                  className="
-                    text-slate-700
-                    transition-colors
-                    duration-300
-                    group-hover:text-blue-600
-                  "
-                />
-              </Link>
-
-              <Link
-                href="mailto:rio.anugrah86@gmail.com"
-                className="
-                  group
-                  flex
-                  h-16
-                  w-16
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  border
-                  border-slate-200
-                  bg-white
-                  shadow-sm
-                  transition-all
-                  duration-300
-                  hover:-translate-y-2
-                  hover:border-blue-300
-                  hover:bg-blue-50
-                  hover:shadow-xl
-                "
-              >
-                <Mail
-                  size={28}
-                  className="
-                    text-slate-700
-                    transition-colors
-                    duration-300
-                    group-hover:text-blue-600
-                  "
-                />
-              </Link>
-            </div>
-          </FadeUp>
-        </div>
-        <br />
-        {/* ================= Bottom Footer (FadeUp dilepas agar langsung muncul) ================= */}
-        <div className="w-full flex justify-center">
-          <div
-            className="
-              mt-20
-              flex
-              flex-col
-              items-center
-              justify-between
-              gap-6
-              border-t
-              border-slate-200
-              pt-10
-              text-center
-              md:flex-row
-              w-full
-              max-w-7xl
-            "
-          >
-            <p
-              className="
-                text-sm
-                text-slate-500
-              "
-            >
-              © {new Date().getFullYear()} Copyright by Rio Anugerah Kusbianto. All rights reserved.
-            </p>
-
-            <div
-              className="
-                flex
-                flex-wrap
-                items-center
-                justify-center
-                gap-3
-              "
-            >
-              {['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'].map((tech) => (
-                <span
-                  key={tech}
-                  className="
-                    rounded-full
-                    border
-                    border-slate-200
-                    bg-slate-50
-                    px-4
-                    py-2
-                    text-xs
-                    font-medium
-                    text-slate-600
-                    transition-all
-                    duration-300
-                    hover:border-blue-300
-                    hover:bg-blue-50
-                    hover:text-blue-600
-                  "
-                >
-                  {tech}
-                </span>
-              ))}
+              </motion.div>
             </div>
           </div>
+        </FadeUp>
+        {/* ================= Bottom Bar ================= */}
+
+        <div
+          className="
+            flex
+            flex-col
+            items-center
+            justify-between
+            gap-5
+            border-t
+            border-slate-800
+            py-8
+            text-center
+            lg:flex-row
+          "
+        >
+          <p
+            className="
+              flex
+              flex-wrap
+              items-center
+              justify-center
+              gap-2
+              text-sm
+              text-slate-500
+            "
+          >
+            © {new Date().getFullYear()} Rio Anugerah Kusbianto.
+            <span>Made with</span>
+            <Heart
+              size={15}
+              className="
+                fill-red-500
+                text-red-500
+              "
+            />
+            <span>using Next.js, TypeScript & Tailwind CSS.</span>
+          </p>
+
+          <p
+            className="
+              text-sm
+              text-slate-500
+            "
+          >
+            Designed & Developed by
+            <span
+              className="
+                ml-2
+                font-semibold
+                text-white
+              "
+            >
+              Rio Anugerah Kusbianto
+            </span>
+          </p>
         </div>
       </div>
     </footer>

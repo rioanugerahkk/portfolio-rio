@@ -1,10 +1,11 @@
 'use client';
 
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 
 import { useEffect, useState } from 'react';
 
 export default function Cursor() {
+  const shouldReduceMotion = useReducedMotion();
   const [isHidden, setIsHidden] = useState(true);
 
   const [isInteractive, setIsInteractive] = useState(false);
@@ -14,26 +15,30 @@ export default function Cursor() {
   const mouseY = useMotionValue(-100);
 
   const springX = useSpring(mouseX, {
-    stiffness: 550,
-    damping: 35,
-    mass: 0.35,
+    stiffness: 320,
+    damping: 28,
+    mass: 0.45,
   });
 
   const springY = useSpring(mouseY, {
-    stiffness: 550,
-    damping: 35,
-    mass: 0.35,
+    stiffness: 320,
+    damping: 28,
+    mass: 0.45,
   });
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
     if (window.innerWidth < 1024) {
       return;
     }
-
+    let raf = 0;
     const move = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
+      cancelAnimationFrame(raf);
 
-      mouseY.set(e.clientY);
+      raf = requestAnimationFrame(() => {
+        mouseX.set(e.clientX);
+        mouseY.set(e.clientY);
+      });
 
       setIsHidden(false);
 
@@ -65,11 +70,12 @@ export default function Cursor() {
     document.addEventListener('mouseleave', leave);
 
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener('mousemove', move);
 
       document.removeEventListener('mouseleave', leave);
     };
-  }, [mouseX, mouseY]);
+  }, [shouldReduceMotion, mouseX, mouseY]);
   return (
     <>
       {/* ================= Outer Cursor ================= */}
@@ -233,7 +239,7 @@ export default function Cursor() {
         }}
         animate={{
           opacity: isHidden ? 0 : isInteractive ? 0.22 : 0.1,
-          scale: isHidden ? 0 : isInteractive ? 2.4 : 1,
+          scale: isHidden ? 0 : isInteractive ? 1.7 : 1,
         }}
         transition={{
           duration: 0.25,
@@ -243,11 +249,11 @@ export default function Cursor() {
           className="
             -translate-x-1/2
             -translate-y-1/2
-            h-40
-            w-40
+            h-28
+            w-28
             rounded-full
             bg-blue-500
-            blur-[70px]
+            blur-[40px]
           "
         />
       </motion.div>

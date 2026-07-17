@@ -1,24 +1,24 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const blobs = [
   {
-    size: 520,
+    size: 360,
     top: '-8%',
     left: '-10%',
     color: 'bg-blue-400/15',
-    duration: 30,
+    duration: 32,
   },
   {
-    size: 420,
+    size: 300,
     top: '20%',
     right: '-8%',
     color: 'bg-cyan-300/15',
     duration: 38,
   },
   {
-    size: 480,
+    size: 340,
     bottom: '-12%',
     left: '25%',
     color: 'bg-indigo-300/10',
@@ -27,6 +27,7 @@ const blobs = [
 ];
 
 export default function FloatingBackground() {
+  const shouldReduceMotion = useReducedMotion();
   return (
     <div
       className="
@@ -43,7 +44,7 @@ export default function FloatingBackground() {
           className={`
             absolute
             rounded-full
-            blur-[120px]
+            blur-[70px]
             ${blob.color}
           `}
           style={{
@@ -53,12 +54,17 @@ export default function FloatingBackground() {
             left: blob.left,
             right: blob.right,
             bottom: blob.bottom,
+            willChange: 'transform',
           }}
-          animate={{
-            x: [0, 60, -40, 0],
-            y: [0, -50, 40, 0],
-            scale: [1, 1.08, 0.96, 1],
-          }}
+          animate={
+            shouldReduceMotion
+              ? {}
+              : {
+                  x: [0, 18, -12, 0],
+                  y: [0, -14, 10, 0],
+                  scale: [1, 1.03, 1],
+                }
+          }
           transition={{
             duration: blob.duration,
             repeat: Infinity,
@@ -86,7 +92,7 @@ export default function FloatingBackground() {
         className="
           absolute
           inset-0
-          opacity-[0.025]
+          opacity-[0.01]
           mix-blend-soft-light
         "
         style={{

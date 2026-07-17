@@ -1,10 +1,10 @@
 'use client';
-
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 
 import { useEffect } from 'react';
 
 export default function Spotlight() {
+  const shouldReduceMotion = useReducedMotion();
   const mouseX = useMotionValue(-500);
 
   const mouseY = useMotionValue(-500);
@@ -22,6 +22,10 @@ export default function Spotlight() {
   });
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    if (window.innerWidth < 1024) return;
+
     const move = (e: MouseEvent) => {
       mouseX.set(e.clientX);
 
@@ -33,7 +37,7 @@ export default function Spotlight() {
     return () => {
       window.removeEventListener('mousemove', move);
     };
-  }, [mouseX, mouseY]);
+  }, [shouldReduceMotion, mouseX, mouseY]);
 
   return (
     <>
@@ -51,12 +55,12 @@ overflow-hidden
         <motion.div
           className="
             absolute
-            h-[550px]
-            w-[550px]
+            h-[420px]
+            w-[420px]
             -translate-x-1/2
             -translate-y-1/2
             rounded-full
-            blur-3xl
+            blur-xl
           "
           style={{
             x,
@@ -70,12 +74,12 @@ overflow-hidden
         <motion.div
           className="
             absolute
-            h-[260px]
-            w-[260px]
+            h-[180px]
+            w-[1800px]
             -translate-x-1/2
             -translate-y-1/2
             rounded-full
-            blur-2xl
+            blur-xl
           "
           style={{
             x,
